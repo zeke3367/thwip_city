@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Thwip City</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Barlow+Condensed:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" aria-label="Thwip City game"></canvas>
+  <div id="hurt"></div>
+  <div id="cross" hidden></div>
+  <div id="sense">!!</div>
+  <div id="pop"></div>
+  <div id="slingBar" hidden><i id="slingFill"></i></div>
+  <div id="banner"></div>
+  <div id="dlg" hidden><p id="dlgName"></p><p id="dlgText"></p><div id="dlgChoices"></div></div>
+  <div class="hud">
+    <div>
+      <div class="score" id="score">0</div>
+      <div class="hp" aria-label="Health"><i id="hpBar"></i></div>
+      <div id="fluidBar" class="fluid" aria-label="Web fluid" hidden><i id="fluidFill"></i><span id="fluidLbl">WEB FLUID</span></div>
+      <div id="focusBar" class="focus" aria-label="Focus" hidden><i><b></b></i><i><b></b></i><i><b></b></i><span>FOCUS · B heal · K finisher</span></div>
+      <div class="stats">
+        <span><b id="crimes">0</b>/<span id="crimeTotal">0</span> crimes stopped</span>
+        <span><b id="kos">0</b> thugs down</span>
+        <span id="tod">5:00 PM</span>
+        <span><b id="cash">$20</b></span>
+        <span id="fed" class="fed" hidden>Well fed</span>
+        <span id="sugar" class="sugar" hidden>Sugar rush</span>
+      </div>
+      <div id="combo">x0 combo</div>
+    </div>
+    <div class="right">
+      <button id="mute" type="button">Sound on</button>
+      <button id="gfx" type="button">High graphics</button>
+      <button id="view" type="button">3rd person</button>
+      <button id="musicBtn" type="button">Music on</button>
+      <button id="phoneBtn" type="button">Phone (P) <b id="phoneBadge" hidden>0</b></button>
+      <div class="speed"><span id="spd">0</span> <small>mph</small></div>
+      <div class="best">Best <b id="best">0</b></div>
+      <canvas id="mini" width="320" height="320" aria-label="Minimap. Click to open the full map."></canvas>
+    </div>
+  </div>
+  <button id="toast" type="button" hidden><i>✉</i><span id="toastText"></span></button>
+  <div id="phone" hidden><div class="pbar"><span id="phoneTime">8:00 AM</span><span>▮▮▮ 87%</span></div><div id="phoneScreen"></div></div>
+  <div id="notebook" hidden><b id="nbTitle"></b><ul id="nbLines"></ul><p id="nbSay"></p><div id="nbTimer"><i id="nbFill"></i></div><div id="nbPick"></div><small>Type the highlighted word, then press Enter</small></div>
+  <div id="danceBar" hidden><span id="danceCount"></span><b id="danceArrow"></b><div id="danceTrack"><i id="danceFill"></i></div><small>Arrow keys or W A S D</small></div>
+  <div id="lab" hidden><b id="labTitle"></b><p id="labGoal"></p><p id="labTip"></p><div class="labrow"><div id="beaker"><i id="labLiquid"></i><span class="bub"></span><span class="bub b2"></span></div><div class="labside"><p id="labCard"></p><p id="labSteps"></p><p id="labMsg"></p></div></div><div id="labShelf"></div><small id="labHelp"></small></div>
+  <div id="gadgets" hidden></div>
+  <div id="spyHud" hidden></div>
+  <div id="suitMaker" hidden><div class="smL"><b>Suit designer</b><div id="smView"><canvas id="smCv" width="360" height="420" aria-label="Preview of your suit"></canvas><span>Drag to spin</span></div><p>Pick a part, then a color. Your suit updates live.</p><small>Esc to cancel</small></div><div class="smR"><div id="smBody"></div></div></div>
+  <div id="act" hidden><b id="actTitle"></b><p id="actGoal"></p><div id="actBody"></div><p id="actMsg"></p><small>Esc to give up</small></div>
+  <div id="district"></div>
+  <div id="bossBar" hidden><b id="bossName">THE BARON</b><div id="bossTrack"><div id="bossFill"></div></div></div>
+  <div id="pe2" hidden><span id="pe2Top"></span><div id="pe2Track"><i id="pe2Zone"></i><i id="pe2Red"></i><i id="pe2Fill"></i></div><div id="pe2SusWrap"><em>Suspicion</em><div><i id="pe2Sus"></i></div></div><small id="pe2Hint"></small></div>
+  <div id="peBar" hidden><span>Shot <b id="peShot">1</b>/5 · Made <b id="peMade">0</b></span><div id="peTrack"><i id="peZone"></i><i id="peNeedle"></i></div><small>Space, F or click when the needle is in the green</small></div>
+  <div id="sneakHud" hidden><b id="sneakBig"></b><span id="sneakSmall"></span></div>
+  <div id="obj" hidden><div id="arrow"></div><span id="objText"></span></div>
+  <div id="wp" hidden><i></i><span id="wpDist"></span></div>
+  <button id="prompt" type="button" hidden></button>
+  <div id="fade"></div>
+  <div class="cinebar" id="cineTop"></div><div class="cinebar" id="cineBot"></div>
+  <p id="cineCap"></p>
+  <button id="cineSkip" type="button" hidden>Skip scene ›</button>
+  <p id="cineHint">Space or click: next line · Esc: skip</p>
+  <div id="chapCard" aria-live="polite"><small>New chapter</small><strong id="chapName"></strong><i id="chapSub"></i></div>
+  <div id="hint" hidden>Click to lock the mouse · Esc to release it</div>
+  <div id="touch" hidden>
+    <div id="stick"><div id="knob"></div></div>
+    <div class="tbtns">
+      <button class="tbtn" id="tZip" type="button">Zip</button>
+      <button class="tbtn hit" id="tHit" type="button">Hit</button>
+      <button class="tbtn" id="tStick" type="button">Stick</button>
+      <button class="tbtn" id="tSling" type="button">Sling</button>
+      <button class="tbtn" id="tYank" type="button">Yank</button>
+      <button class="tbtn hit" id="tFin" type="button">Fin</button>
+      <button class="tbtn" id="tDodge" type="button">Dodge</button>
+      <button class="tbtn" id="tHeal" type="button">Heal</button>
+      <button class="tbtn" id="tJump" type="button">Jump</button>
+      <button class="tbtn web" id="tWeb" type="button">Web</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="profiles" hidden>
+    <div class="ppanel">
+      <h1 class="logo">Thwip City</h1>
+      <p class="tag">Pick your save, or start a new one. Every game keeps its own story, suits and friends.</p>
+      <div class="plist" id="profList"></div>
+    </div>
+  </div>
+  <div class="overlay" id="title">
+    <div class="panel">
+      <h1 class="logo">Thwip City</h1>
+      <div class="pnow">Playing: <b id="profNow">...</b> <button class="linkbtn" id="profSwitch" type="button">Switch game</button></div>
+      <p class="tag">Just a regular kid in a big city, until a field trip to the science lab changes everything. Get your powers, suit up, and take the streets back from the gangs.</p>
+      <dl class="controls">
+        <dt>Hold left click</dt><dd>Swing. Keep holding and you chain web to web on your own. Let go at the top of an arc to fly higher.</dd>
+        <dt>Right click / F</dt><dd>Punch. Hit three times for a combo kick. Attack while flying fast for a dive kick. Keep punching in the air to juggle a thug in an air combo.</dd>
+        <dt>Hold F / right click</dt><dd>Heavy hit. Hold until it glows, then let go. Breaks shields and staggers brutes.</dd>
+        <dt>Shift (in a fight)</dt><dd>Dodge roll in the direction you're holding (or back). You can't be hit while rolling. Roll when !! flashes for a perfect dodge: time slows and your next hit does double damage.</dd>
+        <dt>Fall damage</dt><dd>Your powers soak up most falls, but a long drop still hurts (and hurts a lot more before you get bitten). Tap Shift (or Dodge) right before you land to roll out of it and take way less damage. Webs, wall-sticking and ground slams land safely.</dd>
+        <dt>Focus</dt><dd>Landing hits, dodging and knocking thugs out fills your 3 focus bars. B spends one to heal 45 health. K spends one on a finisher.</dd>
+        <dt>Enemies</dt><dd>Gunners shoot from range (yank their gun). Shield thugs block punches from the front: heavy hit, yank the shield, dive kick or get behind them. Brutes glow orange before a ground slam that light hits can't stop: roll away, then punish. Only two thugs swing at once; the rest circle and wait.</dd>
+        <dt>S + punch</dt><dd>On the ground: launcher uppercut that knocks a thug into the air. Keep hitting to juggle them. In the air: ground slam that blasts everyone around you.</dd>
+        <dt>H</dt><dd>Web yank. Pull a thug to you. Yank a gunner to steal their gun.</dd>
+        <dt>Y</dt><dd>Web swing. Spin a thug around on a web, smash anyone in the way, then throw them where you're looking.</dd>
+        <dt>K</dt><dd>Finisher. With an x8 combo or a full focus bar, take a thug out in one cinematic hit.</dd>
+        <dt>Perfect dodge</dt><dd>Roll (Shift) or jump right when the !! warning flashes. Time slows and your next hit does double damage.</dd>
+        <dt>R</dt><dd>Web shot. Webbed thugs can't fight back and take double damage.</dd>
+        <dt>W A S D</dt><dd>Steer your swing. The webs pick buildings on their own, left then right.</dd>
+        <dt>Hold Z</dt><dd>Catapult. On the ground or a wall, two webs pull you back. Let go to launch where you're looking. Hold longer for more power.</dd>
+        <dt>School</dt><dd>Mornings bring a quest: get to the high school by 9:00 AM. Walk down the hall to room 101 and take your seat, and class plays as a cutscene. The school has a cafeteria (lunch is cheap), a gym, the principal's office and a hall monitor. Answer the pop quiz yourself. Ace it for an A, then the day skips to 3 PM.</dd>
+        <dt>The Baron</dt><dd>After you stop your first crime, Danny finds out who is behind it all. Spy on the Baron's meeting at the waterfront, then fight his goons in gold ties. Watch out for the big one.</dd>
+        <dt>Web gear</dt><dd>Your web-shooters live on your desk at home: put them on with or without the suit. Every web uses a little fluid (the white bar under your health). When it runs low, brew a new batch at your desk by following Danny's recipe.</dd>
+        <dt>Gadgets</dt><dd>Beat goons and bosses to collect parts (scrap, circuits, fabric, capacitors) and find blueprints: goons drop new ones as you beat more of them, and every boss drops one. Then talk to Danny at his desk and pick "Build gadgets". Gadgets go on keys 1 to 5: impact webs, web bomb, spider-drone, electric webs (they stun bosses) and web wings (press 5 in the air to glide). There are suit upgrades too: armor, a bigger web tank, a sharper spider-sense, and a cartridge belt that carries 2 spare web cartridges (they snap in automatically when you run dry, and refill when you brew at your desk).</dd>
+        <dt>P</dt><dd>Take out your phone. Type anything to Danny, Maya or Mom and they text back (with Claude, if you allow it), or tap a quick reply. Check quests, notes, homework and the map, or scroll the Shorts app. Story texts show up here too. You can also type to Danny face to face: pick "Say something".</dd>
+        <dt>Friends</dt><dd>Seven classmates hang out around the school: Jordan, Priya, Marcus, Sofia, Leo, Aiyana and Sam. Talk to them (or type what you want to say), and once you're friends, ask for their number. Then they show up in your phone and text you.</dd>
+        <dt>School</dt><dd>Three floors. Take the stairs at the east end of the first-floor hallway. Floor 2 has art, music, a science lab and the teachers' lounge. Floor 3 has the robotics club, drama, yearbook and detention. The stairs also go up to the roof.</dd>
+        <dt>Homework</dt><dd>After each class you get a worksheet. Do it at the desk in your apartment or in the school library, then it's collected at the start of your next class. Missing homework costs points.</dd>
+        <dt>Story</dt><dd>It starts with Rookie chapters: Danny's training rings, a cat on a roof, a purse snatcher and your first organized crew. Then three acts: the Baron (who secretly works for someone else), Live Wire's blackout, and finally the Collector. Along the way: a science fair, power coils hidden on rooftops, homecoming, a van chase, rescuing Danny, and two more rooftop boss fights.</dd>
+        <dt>Maya</dt><dd>After you meet the Baron, look for the new student at the lockers. Your choices with Maya earn hearts, and hearts change how the story ends. It finishes with a boss fight on top of Crown Tower: jump when the Baron raises his cane.</dd>
+        <dt>Classes</dt><dd>Every day is a different class, each in its own room with its own teacher: PE in the gym (a different activity each week: rope climb, basketball, dodgeball or a sprint race, and the trick is winning without looking superhuman), History (room 102), Chemistry (the lab, room 103), English (room 104) and Physics (room 101). The teacher lectures and you take notes: press 1, 2 or 3 to write down the key word. Then there's a quiz on your notes, a class discussion or group work with Danny. Study in the library for a hint, read the news in the computer lab, and check your notes in the phone's Notes app.</dd>
+        <dt>Sneak out</dt><dd>Sometimes the police scanner goes off in class. You can stay in class, or sneak out. Move only while the teacher faces the board. In the hallway, stay out of the hall monitor's red light and keep out of the principal's office. The front doors are guarded, so climb out the bathroom window. Stop the robbery and get back to your seat before the bell.</dd>
+        <dt>Q</dt><dd>Web zip to wherever the crosshair points. In mid-air with nothing aimed, a forward speed boost.</dd>
+        <dt>Hold Shift</dt><dd>Wall-run. Sprint into a building to run straight up it, or hit a wall at an angle mid-air to run along it. Let go of Shift to drop off, Space to leap off.</dd>
+        <dt>C</dt><dd>Stick to a wall you're touching (or about to hit). You bounce off walls unless you press it. W/S climb, A/D crawl sideways, Shift runs up, C again lets go. Climb over the top to land on the roof.</dd>
+        <dt>Space</dt><dd>Jump, kick off a wall, or leap from a web.</dd>
+        <dt>Home</dt><dd>You start in your rooftop apartment. Take the stairs through the front door, or jump out the window.</dd>
+        <dt>X</dt><dd>Go inside restaurants, shops, the arcade, the gym, comic shops and the cinema. Walk up to a storefront door and a prompt appears. Press X again at the exit to leave.</dd>
+        <dt>Citizens</dt><dd>Fans in red and blue cheer and ask for autographs. Grumpy citizens with protest signs call you a menace (stop enough crimes and they soften up). Business people with briefcases are in a hurry but sometimes tip. In street clothes, nobody recognises you.</dd>
+        <dt>Talk</dt><dd>Walk up to Danny (at the desk in your apartment), people on the street or customers in shops and press X. Pick answers with the number keys or a click.</dd>
+        <dt>Food</dt><dd>Press X at a restaurant counter or store checkout to see the menu. Food costs money: earn $5 per thug and $25 per crime. Meals heal you; some make you Well fed (+50% damage), sweets give a Sugar rush (faster running and swinging).</dd>
+        <dt>X falling</dt><dd>Switch to a head-first dive pose. Press X again to switch back.</dd>
+        <dt>G</dt><dd>Switch suits any time.</dd>
+        <dt>U</dt><dd>Pull your mask up to your nose (to eat, talk or catch your breath), and U again to pull it down. Careful: people on the street can see your face. Throwing a punch pulls it back down.</dd>
+        <dt>Story</dt><dd>You start with no powers. Head down to the street and the field trip begins. Danny will help you from there. Already done it? Skip the origin story below.</dd>
+        <dt>M</dt><dd>Open the city map. Click a quest to track it, or click anywhere to drop a waypoint. The minimap in the corner opens it too.</dd>
+        <dt>V</dt><dd>Switch between third-person and first-person view. The button in the top-right corner does it too.</dd>
+        <dt>Closet</dt><dd>Your suit rack is in your apartment. Press X there to hang up your suit and walk around in street clothes (no webs without it), or to change suits.</dd>
+        <dt>Hold T</dt><dd>Fast-forward the clock. Day turns to night every 8 minutes.</dd>
+        <dt>Tricks</dt><dd>Space in mid-air. Hold W for a front flip, S for a backflip, A or D for a side flip, nothing for a corkscrew. Chain them in one jump for a multiplier, and finish before you land.</dd>
+        <dt>!! sense</dt><dd>A thug is about to hit you. Jump or get out of reach.</dd>
+      </dl>
+      <div class="suits"><span class="lbl">Pick a suit</span><div class="suitlist" id="suitList"></div></div>
+      <div class="startrow"><button class="go" id="start" type="button">Start</button><button class="linkbtn" id="originBtn" type="button">Skip the origin story</button></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="mapView" hidden>
+    <div class="mapwrap">
+      <canvas id="mapCanvas" aria-label="City map. Click to set a waypoint."></canvas>
+      <aside class="mapside">
+        <h2>City map</h2>
+        <ul id="questList"></ul>
+        <p class="maphelp">Click a quest to track it. Click the map to drop your own waypoint, and click it again to clear it. The red dots are crimes and the yellow house is home.</p>
+        <button class="go" id="mapClose" type="button">Close map</button>
+      </aside>
+    </div>
+  </div>
+
+  <div class="overlay" id="over" hidden>
+    <div class="panel">
+      <h2 class="logo" id="overTitle">Grounded</h2>
+      <p id="cause">The gangs got you.</p>
+      <dl class="result">
+        <div><dt>Score</dt><dd id="rScore">0</dd></div>
+        <div><dt>Time</dt><dd id="rTime">0:00</dd></div>
+        <div><dt>Crimes stopped</dt><dd id="rCrimes">0</dd></div>
+        <div><dt>Thugs down</dt><dd id="rKos">0</dd></div>
+      </dl>
+      <button class="go" id="again" type="button">Patrol again</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
