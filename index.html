@@ -39,6 +39,7 @@
       <button id="mute" type="button">Sound on</button>
       <button id="gfx" type="button">High graphics</button>
       <button id="view" type="button">3rd person</button>
+      <button id="fsBtn" class="fsToggle" type="button">Full screen (O)</button>
       <button id="musicBtn" type="button">Music on</button>
       <button id="phoneBtn" type="button">Phone (P) <b id="phoneBadge" hidden>0</b></button>
       <div class="speed"><span id="spd">0</span> <small>mph</small></div>
@@ -69,7 +70,7 @@
   <button id="cineSkip" type="button" hidden>Skip scene ›</button>
   <p id="cineHint">Space or click: next line · Esc: skip</p>
   <div id="chapCard" aria-live="polite"><small>New chapter</small><strong id="chapName"></strong><i id="chapSub"></i></div>
-  <div id="hint" hidden>Click to lock the mouse · Esc to release it</div>
+  <div id="hint" hidden>Click to lock the mouse · Esc or N to release it</div>
   <div id="touch" hidden>
     <div id="stick"><div id="knob"></div></div>
     <div class="tbtns">
@@ -91,6 +92,7 @@
       <h1 class="logo">Thwip City</h1>
       <p class="tag">Pick your save, or start a new one. Every game keeps its own story, suits and friends.</p>
       <div class="plist" id="profList"></div>
+      <div class="startrow"><button class="linkbtn fsToggle" type="button">Full screen (O)</button></div>
     </div>
   </div>
   <div class="overlay" id="title">
@@ -141,13 +143,15 @@
         <dt>Story</dt><dd>You start with no powers. Head down to the street and the field trip begins. Danny will help you from there. Already done it? Skip the origin story below.</dd>
         <dt>M</dt><dd>Open the city map. Click a quest to track it, or click anywhere to drop a waypoint. The minimap in the corner opens it too.</dd>
         <dt>V</dt><dd>Switch between third-person and first-person view. The button in the top-right corner does it too.</dd>
+        <dt>O</dt><dd>Go full screen, or leave it.</dd>
+        <dt>Esc / N</dt><dd>Free the mouse. In Safari, use N in full screen, because Esc leaves full screen there.</dd>
         <dt>Closet</dt><dd>Your suit rack is in your apartment. Press X there to hang up your suit and walk around in street clothes (no webs without it), or to change suits.</dd>
         <dt>Hold T</dt><dd>Fast-forward the clock. Day turns to night every 8 minutes.</dd>
         <dt>Tricks</dt><dd>Space in mid-air. Hold W for a front flip, S for a backflip, A or D for a side flip, nothing for a corkscrew. Chain them in one jump for a multiplier, and finish before you land.</dd>
         <dt>!! sense</dt><dd>A thug is about to hit you. Jump or get out of reach.</dd>
       </dl>
       <div class="suits"><span class="lbl">Pick a suit</span><div class="suitlist" id="suitList"></div></div>
-      <div class="startrow"><button class="go" id="start" type="button">Start</button><button class="linkbtn" id="originBtn" type="button">Skip the origin story</button></div>
+      <div class="startrow"><button class="go" id="start" type="button">Start</button><button class="linkbtn" id="originBtn" type="button">Skip the origin story</button><button class="linkbtn fsToggle" type="button">Full screen (O)</button></div>
     </div>
   </div>
 

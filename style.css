@@ -5,7 +5,7 @@
   --body:'Barlow Condensed','Arial Narrow',system-ui,sans-serif;
   color-scheme:dark;
 }
-html,body{height:100%}
+html,body{height:100%;margin:0}
 [hidden]{display:none!important}
 body{background:var(--ink);color:var(--web);font-family:var(--body);font-size:17px;overflow:hidden;-webkit-user-select:none;user-select:none}
 #stage{position:relative;width:100%;height:100%;overflow:hidden}
@@ -197,8 +197,8 @@ body{background:var(--ink);color:var(--web);font-family:var(--body);font-size:17
 #hint{position:absolute;left:0;right:0;bottom:0;text-align:center;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px));font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:.8rem;color:var(--muted);pointer-events:none}
 button{font:inherit;cursor:pointer}
 #phoneBtn b{display:inline-block;min-width:1.3em;margin-left:4px;padding:0 4px;border-radius:9px;background:var(--red);color:#fff}
-#musicBtn,#mute,#gfx,#view,#phoneBtn{pointer-events:auto;background:transparent;border:1.5px solid #39407a;color:var(--muted);border-radius:4px;padding:3px 10px;text-transform:uppercase;letter-spacing:.08em;font-size:.8rem;font-weight:600}
-#phoneBtn:focus-visible,#mute:focus-visible,#gfx:focus-visible,#view:focus-visible,.go:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+#musicBtn,#mute,#gfx,#view,#fsBtn,#phoneBtn{pointer-events:auto;background:transparent;border:1.5px solid #39407a;color:var(--muted);border-radius:4px;padding:3px 10px;text-transform:uppercase;letter-spacing:.08em;font-size:.8rem;font-weight:600}
+#phoneBtn:focus-visible,#fsBtn:focus-visible,#mute:focus-visible,#gfx:focus-visible,#view:focus-visible,.go:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 .overlay{position:absolute;inset:0;display:grid;place-items:center;background:rgba(5,7,26,.76);
   padding-block:24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow-y:auto}
 .panel{width:100%;max-width:34rem;display:flex;flex-direction:column;gap:16px}

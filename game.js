@@ -9948,6 +9948,9 @@ cv.addEventListener('contextmenu', e => e.preventDefault());
 const KEYMAP = { KeyW: 'w', ArrowUp: 'w', KeyS: 's', ArrowDown: 's', KeyA: 'a', ArrowLeft: 'a', KeyD: 'd', ArrowRight: 'd', ShiftLeft: 'shift', ShiftRight: 'shift', KeyC: 'c', KeyT: 't' };
 addEventListener('keydown', e => {
   if (e.target && e.target.tagName === 'INPUT') { if (e.code === 'Escape') e.target.blur(); return; }
+  // Esc (or N, for browsers that keep Esc for themselves) frees the mouse without leaving full screen
+  if ((e.code === 'Escape' || e.code === 'KeyN') && locked()) document.exitPointerLock();
+  if (e.code === 'KeyO' && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey) { toggleFullscreen(); return; }
   if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault();
   if (state !== 'play') {
     if ((e.code === 'Enter' || e.code === 'Space') && !e.repeat && (state === 'title' || !$('over').hidden)) start();
@@ -10270,6 +10273,41 @@ $('gfx').addEventListener('click', () => {
 });
 applyQuality();
 $('view').addEventListener('click', () => { setView(!fp); $('view').blur(); });
+/* ---------- Full screen ---------- */
+const fsRoot = document.documentElement;
+const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+const fsOK = !!(fsRoot.requestFullscreen || fsRoot.webkitRequestFullscreen);
+const fsBtns = [...document.querySelectorAll('.fsToggle')];
+const fsLabel = t => fsBtns.forEach(b => { b.textContent = t; });
+// Some embedded previews refuse full screen: say so instead of doing nothing
+function fsFail() {
+  fsLabel('Full screen blocked here');
+  if (state === 'play') banner('Full screen is blocked here. Open the game in its own browser tab.');
+  setTimeout(fsSync, 3000);
+}
+function toggleFullscreen() {
+  if (!fsOK) { fsFail(); return; }
+  try {
+    if (fsEl()) { const r = (document.exitFullscreen || document.webkitExitFullscreen).call(document); if (r && r.catch) r.catch(() => {}); }
+    else {
+      const r = (fsRoot.requestFullscreen || fsRoot.webkitRequestFullscreen).call(fsRoot, { navigationUI: 'hide' });
+      if (r && r.then) r.then(() => { if (state === 'play' && !isTouch && !dlg.open && !mapOpen && !cut && !phoneOpen && !lab) lock(); }, fsFail).catch(() => {});
+    }
+  } catch (e) { fsFail(); }
+}
+// In full screen, ask the browser to send Esc to the game (Chrome and Edge; holding Esc still leaves full screen)
+function fsKeepEsc() {
+  const kb = navigator.keyboard;
+  if (!kb || !kb.lock) return;
+  try { if (fsEl()) kb.lock(['Escape']).catch(() => {}); else kb.unlock(); } catch (e) {}
+}
+const fsSync = () => { fsKeepEsc(); fsLabel(fsEl() ? 'Exit full screen (O)' : 'Full screen (O)'); setTimeout(resize, 50); };
+document.addEventListener('fullscreenchange', fsSync);
+document.addEventListener('webkitfullscreenchange', fsSync);
+fsBtns.forEach(b => {
+  if (!fsOK) b.hidden = true;
+  b.addEventListener('click', () => { toggleFullscreen(); b.blur(); });
+});
 setView(fp);
 function frame(now) {
   let dt = Math.min(0.033, (now - last) / 1000); last = now;
