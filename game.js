@@ -8979,7 +8979,7 @@ function missionQuest(list) {
 }
 /* ---------- Pacing: after a main chapter, the next lead comes in only after some side quests (or a few minutes) ---------- */
 const BREAK_NEED = 2, BREAK_TIME = 180;
-let mqFlow = 0;
+let mqFlow = 0, breakDue = 0;
 function startBreak(pending) {
   const banked = Math.min(BREAK_NEED, mq.bank || 0); mq.bank = 0;
   mq.pace = { pending, got: banked, t: 0 }; saveMq(); storySetRaw('break');
@@ -8998,13 +8998,24 @@ function endBreak() {
   if (p === '@mission') storySetRaw('mission'); else storySetRaw(p);
 }
 function sideDone(what) {
-  if (storyStep !== 'break' || !mq.pace) { if (originStep === 'done') { mq.bank = Math.min(BREAK_NEED, (mq.bank || 0) + 1); saveMq(); } return; }
+  if (storyStep !== 'break' || !mq.pace) { if (originStep === 'done') { mq.bank = Math.min(BREAK_NEED, (mq.bank || 0) + 1); saveMq(); }
+    // before the Baron story there is no break yet: any side quests (not just crimes) bring in Danny's lead
+    if (originStep === 'done' && preStep === 'done' && baronStep === 'none' && mq.bank >= BREAK_NEED) setTimeout(() => { if (baronStep === 'none' && state === 'play') baronTip(); }, 2500);
+    return;
+  }
   mq.pace.got++; saveMq();
   if (mq.pace.got >= BREAK_NEED) setTimeout(endBreak, 1500);
   else { pop(`Side quest done (${mq.pace.got}/${BREAK_NEED}) · one more to go!`); if (!sj) sjCd = Math.min(sjCd, 3); setTimeout(() => { if (storyStep === 'break') banner(`Side quest ${mq.pace ? mq.pace.got + 1 : 2}/${BREAK_NEED}: check your map`); }, 4500); }
 }
 function updateBreak(dt) {
-  if (storyStep === 'break' && mq.pace && !cut) { mq.pace.t += dt; if (mq.pace.t >= BREAK_TIME) endBreak(); }
+  // a saved break that lost track of what comes next: work it out from the chapter
+  if (storyStep === 'break' && !(mq.pace && mq.pace.pending) && (mq.chain || mq.next)) { mq.pace = { pending: mq.chain ? '@mission' : mq.next, got: BREAK_NEED, t: 0 }; saveMq(); }
+  if (storyStep === 'break' && mq.pace && !cut) {
+    mq.pace.t += dt;
+    // enough side quests: normally a timer ends the break, but that timer is lost if the page is reloaded
+    if (mq.pace.got >= BREAK_NEED) breakDue += dt; else breakDue = 0;
+    if (mq.pace.t >= BREAK_TIME || breakDue >= 4) { breakDue = 0; endBreak(); }
+  }
   // the next mission in the same chapter starts on its own, once any cutscene is over
   if (mqFlow > 0 && !cut && !dlg.open) { mqFlow -= dt; if (mqFlow <= 0) { if (storyStep === 'mission' && mq.chain && CHAINS[mq.chain].missions[mq.i]) { storyClear(); tracked = 'auto'; missionEnter(); } } }
 }
